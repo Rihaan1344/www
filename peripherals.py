@@ -1,6 +1,23 @@
-from machine import Pin, ADC
+from machine import Pin, ADC, PWM
 import time 
 
+class LED:
+    def __init__(self, pin, pwm = False):
+        self.pin = Pin(
+            pin,
+            mode = Pin.OUT,
+        )
+        self.pwm = pwm
+        if pwm: self.pin = PWM(self.pin, freq = 1000)
+
+    def out(self, value: int):
+        if self.pwm:
+            self.pin.duty_u16(value) # type: ignore
+        else:
+            if bool(value): self.pin.on() # type: ignore
+            if not bool(value): self.pin.off() # type: ignore
+
+    
 class Button:
     def __init__(self, pin, debounce_ms = 50):
 
@@ -65,7 +82,7 @@ class Potentiometer:
         A Potentiometer wrapper.
 
         Attenuation defaults to ADC.ATTEN_11DB,
-        Resolution defaults to ADC.WIDTH_12BIT(0 -> 4096)
+        Resolution defaults to ADC.WIDTH_12BIT(0 -> 4096, but normalised from 0 -> 65535)
 
         Uses an exponentially weighted average to smooth out values, i.e.,
             v_t = tau * x_t + (1 - tau) * v_t-1
@@ -113,7 +130,7 @@ class Potentiometer:
 
     def read(self) -> int | float:
         """
-        returns value mapped to default min and max. if you want the raw normalised reasing, use pot.value
+        returns most recent value mapped to default min and max. if you want the raw normalised reading, use pot.value
         """
         return self.map(self.def_min, self.def_max)
 
@@ -125,10 +142,10 @@ class Potentiometer:
         """
         return out_min + self.value * (out_max - out_min)
 
-class PeripheralGroup:
+class InputPeripheralGroup:
     def __init__(self, *peripherals, read = lambda p: p.read(), **update_kwargs):
         """
-        useful for maintaining lists of peripherals.\n
+        useful for maintaining lists of input peripherals.\n
         use the group.update() function to run the update() function on every peripheral\n
         use the read() function to perform the read() function on every peripheral.\n
         if read is not a method of that peripheral, you may pass a lambda which calls that method\n
@@ -151,5 +168,48 @@ class PeripheralGroup:
         return outs
 
     def add(self, *peripherals):
-        self.peripherals.append(*peripherals)
+        self.peripherals.extend(peripherals)
 
+    def __getitem__(self, key):
+        return self.peripherals[key]
+
+class OutputPeripheralGroup:
+    def __init__(self, *peripherals, out = lambda p, *args: p.out(*args)):
+        """
+        useful for maintaining lists of output peripherals.\n
+        the .out() method by default calls the .out() method on all peripherals in the group.\n
+        if a different function or lambda is passed in the out arguement during intialisation,
+        then that function is called instead. \n
+        when calling .out(), you may pass positional arguements to the .out() method for each peripheral.
+        when doing so, ensure that the number of arguements you provide is equal to the number of peripherals
+        in the group, else the code will silently fail. \n
+        also ensure that the positional arguements for each peripheral is a list or tupple. \n
+        for instance, \n
+        ```leds = OutputPeripheralGroup(*[LED(pin, pwm = True) for pin in LED_PINS])
+            leds.out([led1_intensity], 
+                    [led2_intensity][,
+                    ...])```
+        
+        """
+
+        self.peripherals =  list(peripherals)
+        self.out_p = out  
+
+    def out(self, *args):
+        """
+        if args is provided, the number of args is expected to be the same as the number of peripherals.\n
+        each arg is expected to be a tuple(to allow multiple positional args per peripheral)\n
+        if args is not provided or is provided but unequal to the number of peripherals, the out method is called on each
+        peripheral without passing any arguements.
+        """
+        if len(args) != len(self.peripherals):
+            for peripheral in self.peripherals: self.out_p(peripheral) 
+            return
+        for peripheral, arg in zip(self.peripherals, args):
+            self.out_p(peripheral, *arg)
+
+    def add(self, *peripherals):
+        self.peripherals.extend(peripherals)
+
+    def __getitem__(self, key):
+        return self.peripherals[key]
