@@ -40,7 +40,7 @@ def relu(x):
     return np.maximum(0, x)
 
 def present(num, digits = 2):
-    num = float(num[0])
+    num = float(num if not isinstance(num, np.ndarray) else num[0])
     if num == 0 : return 0
     return int("".join(
         [char for char in "{:.30f}".format(num) if char not in("0", ".", "-")][:digits]
@@ -187,7 +187,7 @@ def train(W1: np.ndarray, b1: np.ndarray,
             )
 
     idx = int(rng.random(size = None) * x_train.shape[0])
-    sample = np.expand_dims(x_train[idx, :], axis = 0)
+    sample = x_train[idx:idx+1, :]
 
     res = forward(sample, W1, b1, p1, W2, b2, p2, W3, b3, fetch = True)
 
@@ -252,21 +252,21 @@ x_test = standardize(x_test, x_mean, x_std)
 
 # inits
 
-STRIP_PIN = 27
+STRIP_PIN = 27 #
 NUM_LEDS = 60 # TODO: change after physically validating led strip
-MATR_MOSI = 23 # din basically
-MATR_CS = 16 # chip select
-MATR_SCK = 18 # like clock
-POT_PINS = [32, 33, 34, 35]
-BTN_PINS = [25, 26]
+MATR_MOSI = 23 # din basically /
+MATR_CS = 16 # chip select /    
+MATR_SCK = 18 # like clock /
+POT_PINS = [32, 33, 34, 35] 
+BTN_PINS = [25, 26] #
 LED_PINS = [13, 14, 17, 19] 
 PROP_C = (0, 255, 0)
-LCD_SCL = 22
-LCD_SDA = 21
+LCD_SCL = 22 #
+LCD_SDA = 21 #
 
-LED_ADDR = np.array([[0, 0], # inp -> hidden 1
-                     [0, 0], # hidden 1 -> hidden 2
-                     [0, 0]])  # hidden 2 -> out
+LED_ADDR = np.array([[1, 9], # inp -> hidden 1
+                     [10, 29], # hidden 1 -> hidden 2
+                     [30, 41]], dtype = np.uint8)  # hidden 2 -> out
 
 strip = neopixel.NeoPixel(
     Pin(STRIP_PIN),
@@ -315,9 +315,9 @@ def propogate(starts: list, ends: list, wait_time: float = 0.05, activation: Non
     start = starts[0]
     end = ends[0]
     delta =(end - start) 
-    step = 1 if delta > 0 else -1
+    step = 1 if delta >= 0 else -1
 
-    for i in range(0, delta + step  , step):
+    for i in range(0, delta + step, step):
         strip.fill((0, 0, 0))
 
         for j in starts:
