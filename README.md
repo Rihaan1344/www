@@ -68,9 +68,4 @@ It has been cited [here](citation.md)
 ## Tech Stack  
 [Micropython](https://micropython.org/) + [Ulab's Numpy](https://micropython-ulab.readthedocs.io/en/latest/ulab-ndarray.html)
 
-No Pytorch!
-## Badges  
-[![MIT License](https://img.shields.io/badge/License-MIT-green.svg)](https://choosealicense.com/licenses/mit/)  
-
-## License  
-[MIT](https://choosealicense.com/licenses/mit/)  
+Pytorch for experimenting with CCPP in [this file](ccpp.ipynb)
