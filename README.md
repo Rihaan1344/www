@@ -11,7 +11,7 @@ noisy data transfer). The second attempt(in progress),
 attempts to fix this mistake with the help of PCB's for each neuron,
 and only soldering with ~22-24 AWG wire, to minimize noise.
 
-## Components and Structure:
+## Components, Physical Structure, and the Pseudo-Parameter:
 - The physical model is a huge carboard sheet(~46 x 15 in)
 - It has circular wholes of 3.5in radius cut into it, on which
 plates of 4.5in radius would be places, representing neurons.
@@ -44,7 +44,7 @@ but it does give us a single value to show as a neuron's "weight"
 activation functions(ReLU).
 
 ## Workflow:
-1. Game begins, and a moving light on the LED strip shows signal propogation.
+1. Game begins, and a moving light on the LED strip shows signal propagation.
 2. Once the light reaches the first hidden layer, the output of each of those neurons
 is shown, and so are their pseudo-parameters.
 3. The game pauses for a random amount of time(2-7 seconds),
@@ -70,6 +70,7 @@ MAX7219 Wrapper: Mike Causer's library, taken from [this repository](https://git
 
 LCD Wrapper: Dave Hyland's library, from [this repository](https://github.com/dhylands/python_lcd)
 ## Tech Stack  
-[Micropython](https://micropython.org/) + [Ulab's Numpy](https://micropython-ulab.readthedocs.io/en/latest/ulab-ndarray.html)
+[Micropython](https://micropython.org/) + [Ulab](https://micropython-ulab.readthedocs.io/en/latest/ulab-ndarray.html)(a numpy like array library for micropython,
+ also has libraries like scipy)
 
 Pytorch for experimenting with CCPP in [this file](ccpp.ipynb)
