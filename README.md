@@ -66,42 +66,11 @@ with the target bein the electricity produced by the power plant in megawatts.
 
 It has been cited [here](citation.md)
 ## Tech Stack  
-**Client:** TypeScript, React, Next.js  
+[Micropython](https://micropython.org/) + [Ulab's Numpy](https://micropython-ulab.readthedocs.io/en/latest/ulab-ndarray.html)
 
-**Server:** Node, Express, GraphQL  
-
+No Pytorch!
 ## Badges  
 [![MIT License](https://img.shields.io/badge/License-MIT-green.svg)](https://choosealicense.com/licenses/mit/)  
-[![GPLv3 License](https://img.shields.io/badge/License-GPL%20v3-yellow.svg)](https://choosealicense.com/licenses/gpl-3.0/)  
-[![AGPL License](https://img.shields.io/badge/license-AGPL-blue.svg)](https://choosealicense.com/licenses/gpl-3.0/)  
-
-## Run Locally  
-Clone the project  
-
-~~~bash  
-  git clone https://link-to-project
-~~~
-
-Go to the project directory  
-
-~~~bash  
-  cd my-project
-~~~
-
-Install dependencies  
-
-~~~bash  
-npm install
-~~~
-
-Start the server  
-
-~~~bash  
-npm run start
-~~~  
 
 ## License  
 [MIT](https://choosealicense.com/licenses/mit/)  
-
-## Demo  
-Insert gif or link to demo  
