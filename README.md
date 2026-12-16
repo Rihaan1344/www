@@ -64,7 +64,11 @@ The CCPP(Combined Cycle Power Plant) dataset has been used,
 having four features - temperature, pressure, relative humidity, and exhaust vacuum,
 with the target bein the electricity produced by the power plant in megawatts.
 
-It has been cited [here](citation.md)
+It has been cited [here](citation.md).
+
+MAX7219 Wrapper: Mike Causer's library, taken from [this repository](https://github.com/mcauser/micropython-max7219)
+
+LCD Wrapper: Dave Hyland's library, from [this repository](https://github.com/dhylands/python_lcd)
 ## Tech Stack  
 [Micropython](https://micropython.org/) + [Ulab's Numpy](https://micropython-ulab.readthedocs.io/en/latest/ulab-ndarray.html)
 
